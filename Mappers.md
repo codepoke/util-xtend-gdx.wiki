@@ -9,18 +9,7 @@ val health = ComponentMapper.get(entity) // or
 val health = entity.getComponent(HealthComponent.class)
 ```
 
-This allows syntax such as: **_entity.health_** to access the **_HealthComponent_**, as opposed to using a **_ComponentMapper.get(entity)_**, or **_entity.getComponent(HealthComponent.class)_**
-
-The Active Annotation performs the following operations on the targeted class:
-
-* It adds **@Wire(injectInherited=true)** to the class
-* It adds **ComponentMapper** fields which target the given components. Each field's name is constructed by decapitalizing, stripping the restricted strings and prepending "$". E.g.: "HealthComponent" becomes "$health"
-* It adds a private method to the target class which accepts an Entity and delegates to the **ComponentMapper** field's get(). The name of this method is similar to the field name, without the prepended "$". E.g.: "HealthComponent" becomes "health(Entity e)"
-
-Finally, the annotations adds a warning to the class if the annotation is used on something other than an **EntitySystem**, **Layer**, or **EntityWidget**.
-
-Per example:
-
+The following is an example of how the class is expanded through @Mappers: 
 
 ```xtend
 @Mappers(HealthComponent)
@@ -43,3 +32,11 @@ class HealthSystem extends EntitySystem {
 
 }
 ```
+
+The Active Annotation performs the following operations on the targeted class:
+
+* It adds **@Wire(injectInherited=true)** to the class
+* It adds **ComponentMapper** fields which target the given components. Each field's name is constructed by decapitalizing, stripping the restricted strings and prepending "$". E.g.: "HealthComponent" becomes "$health"
+* It adds a private method to the target class which accepts an Entity and delegates to the **ComponentMapper** field's get(). The name of this method is similar to the field name, without the prepended "$". E.g.: "HealthComponent" becomes "health(Entity e)"
+
+Finally, the annotations adds a warning to the class if the annotation is used on something other than an **EntitySystem**, **Layer**, or **EntityWidget**.
