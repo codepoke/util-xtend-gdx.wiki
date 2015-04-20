@@ -27,9 +27,10 @@ Per example:
 class HealthSystem extends EntitySystem {
    
 }
-
+```
 expands into:
 
+```xtend
 @Mappers(HealthComponent)
 @Wire(injectInherited = true)
 class HealthSystem extends EntitySystem {
